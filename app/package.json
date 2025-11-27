@@ -1,0 +1,22 @@
+{
+  "name": "quiz",
+  "version": "1.0.0",
+  "description": "A simple app for showcasing how to leverage zkVerify from a Solidity smart contract",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/app.js",
+    "registerVK": "node src/register_vk.js"
+  },
+  "author": "HorizenLabs",
+  "license": "MIT",
+  "dependencies": {
+    "@aztec/bb.js": "0.84.0",
+    "@noir-lang/noir_js": "1.0.0-beta.6",
+    "@zkpassport/poseidon2": "^0.6.2",
+    "dotenv": "^16.4.5",
+    "axios": "^1.13.2",
+    "ethers": "^6.13.4",
+    "yargs": "^17.7.2"
+  }
+}
