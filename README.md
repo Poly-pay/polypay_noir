@@ -119,8 +119,8 @@ Before you begin, ensure you have the following tools installed:
 #### 1. Clone and Install Dependencies
 
 ```bash
-git clone git@github.com:Poly-pay/polypay.git
-cd polypay
+git clone git@github.com:Poly-pay/polypay_noir.git
+cd polypay_noir
 
 # Install Node.js dependencies
 cd app
