@@ -39,8 +39,8 @@ async function getVerificationKey() {
 }
 
 async function registerVk(vk) {
-  if (!process.env.RELAYER_API_KEY) {
-    throw new Error("RELAYER_API_KEY is not set in environment");
+  if (!process.env.RELAYER_ZKVERIFY_API_KEY) {
+    throw new Error("RELAYER_ZKVERIFY_API_KEY is not set in environment");
   }
 
   const params = {
@@ -53,7 +53,7 @@ async function registerVk(vk) {
 
   try {
     const { data } = await axios.post(
-      `${API_URL}/register-vk/${process.env.RELAYER_API_KEY}`,
+      `${API_URL}/register-vk/${process.env.RELAYER_ZKVERIFY_API_KEY}`,
       params
     );
     console.log("VK registered successfully:", data);

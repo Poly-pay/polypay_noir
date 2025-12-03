@@ -18,11 +18,11 @@ This system allows users to transfer ETH privately by breaking the on-chain link
 └─────────────────────┘    Aggregation ID           └─────────────────────┘
            │                                                   │
            │                                                   │
-           │ 5. Call via Relayer                               │ 2. Aggregate &
+           │ 5. Call via Relayer Wallet                        │ 2. Aggregate &
            ▼                                                   │    Store Proofs
 ┌─────────────────────┐                                        │
 │                     │                                        ▼
-│   Relayer Service   │                              ┌─────────────────────┐
+│   Relayer Wallet    │                              ┌─────────────────────┐
 │  (Anonymous Proxy)  │                              │                     │
 │                     │                              │   zkVerify Chain    │
 └─────────────────────┘                              │  (Proof Registry)   │
@@ -64,7 +64,7 @@ This system allows users to transfer ETH privately by breaking the on-chain link
 - Validates that the user knows the secret behind a specific commitment
 - Generates proofs that are verified on-chain through zkVerify
 
-#### 3. Relayer System
+#### 3. Relayer Wallet System
 - Submits transactions on behalf of users to hide the actual sender
 - Pays gas fees for transaction execution
 - Ensures the transaction caller is not the original depositor
@@ -81,13 +81,13 @@ User A deposits ETH → Smart Contract Pool
 User A (or someone with A's private key) initiates transfer:
 1. Generate ZK proof proving ownership of commitment
 2. Submit proof to zkVerify for verification
-3. Relayer calls `privateTransfer()` with verified proof
+3. Relayer Wallet calls `privateTransfer()` with verified proof
 4. Contract transfers ETH from pool → Recipient
 
 ### Step 3: Privacy Achievement
 On-chain observers see:
 - Transaction 1: User A → Contract (deposit)
-- Transaction 2: Relayer → Contract → Recipient (transfer)
+- Transaction 2: Relayer Wallet → Contract → Recipient (transfer)
 - No direct link between User A and Recipient
 
 ## Folder Structure
@@ -148,7 +148,7 @@ cp .env.template .env
 
 Edit the `.env` file and configure the following variables:
 
-- **RELAYER_API_KEY**: Get your API key from the appropriate relayer service:
+- **RELAYER_ZKVERIFY_API_KEY**: Get your API key from the appropriate relayer service:
   - For Testnet: Visit [https://relayer-testnet.horizenlabs.io/](https://relayer-testnet.horizenlabs.io/)
   - For Mainnet: Visit [https://relayer.horizenlabs.io/](https://relayer.horizenlabs.io/)
 - **ETH_SECRET_KEY**: Your Ethereum private key
@@ -186,11 +186,11 @@ forge script script/PrivateTransferContract.s.sol:ZkvVerifierContractScript \
 Complete the configuration by updating these values:
 
 - Save the deployed contract address to the `.env` file in the `app/` directory
-- Update the relayer private key in `app.js`:
+- Update the relayer wallet private key in `app.js`:
 
 ```javascript
 this.relayerWallet = new ethers.Wallet(
-  "YOUR_PRIVATE_KEY", // Replace with your relayer private key
+  "YOUR_PRIVATE_KEY", // Replace with your relayer wallet private key
   provider
 );
 ```
@@ -209,7 +209,7 @@ npm run start
 1. **Generate a Proof**: The user interacts with the app, which uses the compiled Noir circuit and proving artifacts to generate a zero-knowledge proof.
 2. **Submit Proof to zkVerify**: The DApp sends the generated proof and public inputs to zkVerify for verification
 3. **Receive Proof ID**: zkVerify verifies the proof and returns proof
-4. **Execute Private Transfer**: The relayer calls the smart contract with the proof, enabling anonymous transfer from pool to recipient
+4. **Execute Private Transfer**: The relayer wallet calls the smart contract with the proof, enabling anonymous transfer from pool to recipient
 5. **On-Chain Attestation**: The smart contract verifies the proof through zkVerify's attestation contract
 
 ## Next Steps

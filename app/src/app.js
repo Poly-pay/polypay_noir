@@ -134,7 +134,7 @@ class PrivateTransferManager {
     };
 
     const requestResponse = await axios.post(
-      `${API_URL}/submit-proof/${process.env.RELAYER_API_KEY}`,
+      `${API_URL}/submit-proof/${process.env.RELAYER_ZKVERIFY_API_KEY}`,
       params
     );
 
