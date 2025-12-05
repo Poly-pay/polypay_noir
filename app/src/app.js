@@ -13,9 +13,8 @@ class PrivateTransferManager {
     this.provider = provider;
     this.userPrivateKey = privateKey;
     this.wallet = new ethers.Wallet(privateKey, provider);
-    // for now just assume relayer wallet is hardcoded here
     this.relayerWallet = new ethers.Wallet(
-      "YOUR_PRIVATE_KEY", // relayer private key (change this to something for your own use)
+      process.env.RELAYER_WALLET_PRIVATE_KEY,
       provider
     );
     this.contract = new ethers.Contract(
@@ -51,7 +50,6 @@ class PrivateTransferManager {
     try {
       const tx = await this.contract.deposit(BigInt(commitment), {
         value: amountInWei,
-        nonce: nonceTx,
       });
       await tx.wait();
     } catch (error) {
@@ -59,7 +57,7 @@ class PrivateTransferManager {
     }
 
     console.log(`✅ Deposited! Commitment: ${commitment}`);
-    return { commitment, nonce: nonceTx };
+    return { nonce: nonceTx };
   }
 
   // Execute private transfer
@@ -146,7 +144,7 @@ class PrivateTransferManager {
     while (true) {
       try {
         const jobStatusResponse = await axios.get(
-          `${API_URL}/job-status/${process.env.RELAYER_API_KEY}/${requestResponse.data.jobId}`
+          `${API_URL}/job-status/${process.env.RELAYER_ZKVERIFY_API_KEY}/${requestResponse.data.jobId}`
         );
         if (jobStatusResponse.data.status === "Aggregated") {
           console.log("Job aggregated successfully");
@@ -222,13 +220,13 @@ async function main() {
 
   const manager = new PrivateTransferManager(
     provider,
-    process.env.ETH_SECRET_KEY,
+    process.env.SENDER_PRIVATE_KEY,
     process.env.ETH_APP_CONTRACT_ADDRESS
   );
   const amountToSend = ethers.parseEther("0.0001");
 
   // 1. Deposit to get private commitment
-  const { commitment, nonce } = await manager.deposit(amountToSend);
+  const { nonce } = await manager.deposit(amountToSend);
 
   // 2. Execute private transfer
   await manager.privateTransfer(
